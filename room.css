@@ -1,0 +1,78 @@
+﻿@font-face{font-family:Gentium;src:url(assets/GentiumPlus-Regular.woff2)}
+@font-face{font-family:Gentium;src:url(assets/GentiumPlus-Italic.woff2);font-style:italic}
+:root{--red:#832e24;--line:#b9a98e;--ink:#252019}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:0 4%;max-width:1270px;color:var(--ink);background:#faf6ec;font:19px/1.38 Gentium,Georgia,serif}
+header,footer{text-align:center}
+nav{display:grid;grid-template-columns:1fr 1fr 130px 1fr 1fr;align-items:center;margin:26px 0 0;border-block:3px double var(--line);height:54px}
+nav img{margin:-8px auto;background:#faf6ec;padding:0 12px;width:120px}
+nav,small,h2,.read,form button{font:600 12px/1.5 Georgia,serif;letter-spacing:.12em;text-transform:uppercase}
+a,button,summary{color:var(--red);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover,button:hover,summary:hover{text-decoration:underline;color:#38120d}
+nav a,h3 a,.read{color:inherit;text-decoration:none}
+h1,h3,p{margin:0;font-weight:400}
+h1{font-size:clamp(42px,7.3vw,96px);line-height:1.1;letter-spacing:-.045em;margin:34px auto 4px}
+header p{font-size:clamp(19px,2vw,26px);font-style:italic;color:#625548}
+form{display:flex;max-width:568px;margin:26px auto 8px;box-shadow:0 2px 3px #62411d12}
+input,button{font:inherit;cursor:pointer;border:0;background:none;padding:0;min-width:0}
+input{cursor:text;border:1px solid #a99678;background:#fffdf7;flex:1;padding:10px 16px;border-radius:0}
+form button{color:white;background:var(--red);padding:0 26px}
+form button:hover{color:white;background:#602118;text-decoration:none}
+.examples{font-size:17px;font-style:italic;color:#756957}
+.examples button{margin:0 4px}
+section{margin:42px 0;scroll-margin-top:18px}
+h2{display:flex;align-items:center;justify-content:center;gap:20px;color:var(--red);letter-spacing:.2em;font-size:14px;margin:0 0 29px}
+h2:before,h2:after{content:'';flex:1;height:1px;background:var(--line)}
+.pair{display:grid;grid-template-columns:1fr 1fr}
+.pair>*{padding:0 7%}
+.pair>:first-child{border-right:1px solid var(--line);padding-left:1%}
+.pair>:last-child{padding-right:1%}
+article{display:grid;grid-template-columns:39% 1fr;gap:6%;align-items:center}
+.scan img{display:block;width:100%;height:auto;box-shadow:1px 3px 8px #452c1633,0 0 0 1px #9d876955}
+.scan:hover img{outline:1px solid var(--red);outline-offset:4px}
+small{color:var(--red)}
+h3{font-size:clamp(29px,2.75vw,39px);letter-spacing:-.02em;line-height:1.03;margin:7px 0}
+em{color:#625548}
+.pair p{margin:12px 0 17px;font-size:18px}
+.read{display:block;color:var(--red);margin-bottom:5px;letter-spacing:.08em}
+.read+a{font-size:16px}
+#forthcoming,#results{text-align:center}
+#forthcoming h3{font-size:27px}
+#forthcoming p{max-width:420px;margin:12px auto}
+.essay{max-width:670px;margin:auto;font-size:21px}
+.essay>p:first-child:first-letter{float:left;font-size:64px;line-height:.9;color:var(--red);margin:5px 6px 0 0}
+.essay p{margin:18px 0}
+details{border-top:1px solid var(--line);padding:10px 0;font-size:18px}
+summary{cursor:pointer}
+footer{border-top:3px double var(--line);padding:24px 0;color:#695944;font-style:italic}
+footer span{color:var(--red);padding:0 12px}
+#clear{margin:-12px auto 22px;display:block;font-size:17px}
+#results a{display:block;margin:10px auto;overflow-wrap:anywhere}
+#results button{text-decoration:underline}
+#results h3{font-size:25px}
+@media(max-width:960px){
+nav{grid-template-columns:1fr 1fr 90px 1.25fr .8fr;font-size:11px}
+nav img{width:90px}
+article{grid-template-columns:1fr;gap:18px;text-align:center;align-content:start}
+.scan img{width:auto;height:238px;max-width:100%;margin:auto}
+}
+@media(max-width:670px){
+body{padding:0 5%}
+nav{height:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 19px;padding:12px 0;margin-top:12px;font-size:10px;letter-spacing:.06em}
+nav img{display:none}
+h1{margin-top:23px;font-size:10.6vw}
+header p{max-width:290px;margin:7px auto}
+form button{padding:0 12px;font-size:11px}
+input{font-size:16px;padding:11px 7px}
+.examples{font-size:16px}
+.pair{grid-template-columns:1fr;gap:28px}
+.pair>*,.pair>:first-child,.pair>:last-child{padding:0;border:0}
+article{grid-template-columns:34% 1fr;gap:6%;text-align:left}
+.scan img{width:100%;height:auto}
+h3{font-size:26px}
+.pair p{font-size:17px}
+h2{font-size:12px;gap:10px}
+.essay{font-size:19px}
+footer{font-size:16px}
+}
+#results h2{overflow-wrap:anywhere;letter-spacing:.07em} form{scroll-margin-top:12px} @media(max-width:390px){article{grid-template-columns:1fr;text-align:center;gap:16px}.scan img{width:45%}}

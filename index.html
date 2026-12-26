@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Reference Room · A library of historical reference works</title>
+<meta name="description" content="Consult the 1911 Britannica and Anthon’s Classical Dictionary. Search both editions by title, read the original pages and download the texts.">
+<link rel="stylesheet" href="room.css">
+<link rel="icon" href="assets/book.svg">
+<script defer src="assets/titles.js"></script>
+<script defer src="room.js"></script>
+<body>
+<header>
+ <nav aria-label="Main">
+ <a href="#library">The library</a><a href="#forthcoming">In preparation</a>
+ <img src="assets/book.svg" width="98" height="60" alt="">
+ <a href="#about">About the editions</a><a href="https://github.com/ahaspel/wikikit">Wikikit ↗</a>
+ </nav>
+ <h1>The Reference Room</h1>
+ <p>New digital editions of the great reference works</p>
+ <form role="search">
+ <input type="search" aria-label="Search article titles in both editions" placeholder="Search article titles in both editions" required autocomplete="off">
+ <button>Search</button>
+ </form>
+ <div class="examples">Try <button>Achilles</button> · <button>Cleopatra</button> · <button>Alexander</button></div>
+ </header>
+ <main>
+ <section id="results" hidden>
+ <h2>Matching articles</h2>
+ <button id="clear">Clear results ×</button>
+ <div class="pair"><div></div><div></div></div>
+ </section>
+ <section id="library">
+ <h2>Published editions</h2>
+ <div class="pair">
+ <article>
+ <a class="scan" href="https://britannica11.org/"><img src="assets/britannica.jpg" alt="Title page of the first volume of Britannica"></a>
+ <div><small>1910–1911</small>
+ <h3><a href="https://britannica11.org/">Encyclopædia Britannica</a></h3>
+ <em>Eleventh Edition</em>
+ <p>36,691 articles and 534 plates, with the original topic index, maps and a guide to the contributors.</p>
+ <a class="read" href="https://britannica11.org/">Read the edition →</a>
+ <a href="https://britannica11.org/download.html">Downloads</a></div>
+ </article>
+ <article>
+ <a class="scan" href="https://classicaldictionary.org/"><img src="assets/anthon.jpg" alt="Title page of Anthon’s dictionary"></a>
+ <div><small>Charles Anthon</small>
+ <h3><a href="https://classicaldictionary.org/">A Classical Dictionary</a></h3>
+ <em>Fourth Edition</em>
+ <p>5,750 articles on the Greek and Roman world, with Anthon’s Supplement and an essay on ancient weights and measures.</p>
+ <a class="read" href="https://classicaldictionary.org/">Read the edition →</a>
+ <a href="https://classicaldictionary.org/download.html">Downloads</a></div>
+ </article>
+ </div>
+ </section>
+ <section id="forthcoming">
+ <h2>In preparation</h2>
+ <div class="pair">
+ <div><small>1897</small><h3>The Century Dictionary and Cyclopedia</h3>
+ <p>Eight volumes of the dictionary, the <i>Cyclopedia of Names</i> and the <i>Atlas</i>. Transcription and collaborative proofreading are under way.</p></div>
+ <div><small>1885–1927</small><h3>Dictionary of National Biography</h3>
+ <p>The original 63 volumes, the supplements and the errata. Work has begun on connecting biographies with the writers who signed them.</p></div>
+ </div>
+ </section>
+ <section id="about">
+ <h2>About the editions</h2>
+ <div class="essay">
+ <p>There are eight entries under <a href="https://classicaldictionary.org/article/01-0029-577ff7">Achilles</a> in Anthon’s dictionary. The one you probably had in mind comes <a href="https://classicaldictionary.org/article/01-0029-577ff7#section-vi">sixth</a>.</p>
+ <p>A good reference book anticipates the reader’s next question. Its editors devised elaborate ways to send us from one passage to another. In making these editions we’ve taken particular care to preserve those directions, down to the Roman numeral.</p>
+ <details><summary>How the books are made</summary>
+ <p>For Britannica we began with the <a href="https://en.wikisource.org/wiki/EB1911">Wikisource transcription</a>. For Anthon we began with <a href="https://archive.org/details/classicaldiction00anthuoft">scans of the University of Toronto copy</a>. A second machine reading checked the first. The <a href="https://classicaldictionary.org/about.html">editor’s introduction</a> describes the corrections and checks.</p>
+ <p>Each book has its own editorial rules. We use <a href="https://github.com/ahaspel/wikikit">wikikit</a>, our open-source software, to assemble the articles, connect their references and produce the different editions.</p></details>
+ <details><summary>Reading offline and using the data</summary>
+ <p>Both books are free to read online. The <a href="https://britannica11.org/download.html">Britannica</a> and <a href="https://classicaldictionary.org/download.html">Anthon</a> download pages offer free datasets and TEI XML, and a paid offline edition for EPUB and GoldenDict readers.</p>
+ <p>The title index combines titles, identifiers and page numbers from the <a href="assets/britannica.txt">Britannica 11th Edition corpus</a> and <a href="assets/anthon.txt">Anthon’s Classical Dictionary</a> under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></details>
+ </div>
+ </section>
+ </main>
+ <footer>Edited by Aaron Haspel <span>❦</span> New York</footer>
+</body>
+</html>
