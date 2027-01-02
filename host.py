@@ -13,12 +13,14 @@ uv run host.py site --shut      # require authentication and disable preview acc
 # ///
 import argparse
 import hashlib
+import os
 from pathlib import Path
 import sys
 import uuid
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent / "wikikit" / "src"))
+os.environ["AWS_PROFILE"] = "personal"  # the Reference Room's own AWS account
 from wikikit.site.hosting import Host, OPEN, SHUT
 
 DOMAIN = "referenceroom.org"
@@ -40,7 +42,7 @@ def upload(host, apply):
     if not all(files.values()):
         sys.exit("Empty site file")
     remote = {}
-    for page in host.s3.get_paginator("list_objects_v2").paginate(Bucket=DOMAIN):
+    for page in host.s3.get_paginator("list_objects_v2").paginate(Bucket=host.store):
         remote.update({obj["Key"]: obj["ETag"].strip('"') for obj in page.get("Contents", [])})
     changed = [key for key, data in files.items()
                if hashlib.md5(data, usedforsecurity=False).hexdigest() != remote.get(key)]
@@ -52,7 +54,7 @@ def upload(host, apply):
         kind = TYPES[Path(key).suffix]
         if kind.startswith("text/"):
             kind += "; charset=utf-8"
-        host.s3.put_object(Bucket=DOMAIN, Key=key, Body=files[key],
+        host.s3.put_object(Bucket=host.store, Key=key, Body=files[key],
                            ContentType=kind, CacheControl="no-cache")
     if distribution:
         host.cf.create_invalidation(DistributionId=distribution["Id"], InvalidationBatch={
@@ -75,9 +77,9 @@ def main():
     elif args.open:
         if not host.find_distribution():
             sys.exit("No distribution yet")
-        host.own(host.s3.get_bucket_tagging(Bucket=DOMAIN)["TagSet"], DOMAIN)
+        host.own(host.s3.get_bucket_tagging(Bucket=host.store)["TagSet"], DOMAIN)
         for key in PUBLIC:
-            host.s3.head_object(Bucket=DOMAIN, Key=key)
+            host.s3.head_object(Bucket=host.store, Key=key)
         if input(f"Type {DOMAIN} to publish: ") != DOMAIN:
             sys.exit("No change")
         host.pages_function(OPEN)
